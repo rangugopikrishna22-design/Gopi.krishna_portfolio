@@ -31,6 +31,9 @@ section{padding:clamp(72px,10vw,140px) clamp(20px,5vw,72px);max-width:1360px;mar
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(16px,4vw,56px) 14px;background:rgba(5,5,5,.45);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 nav b{font:500 .95rem Oswald,sans-serif;letter-spacing:.22em;color:var(--wh)}nav b i{color:var(--red);font-style:normal}
+.gk-logo{display:inline-block;object-fit:fill;clip-path:polygon(1.7% 12.5%,88.7% 2.8%,97.5% 88.9%,10.2% 96.1%);vertical-align:middle}
+nav .gk-logo{width:2.7em;height:1.75em;margin-right:.65em}
+#ld .gk-logo{width:1.35em;height:.92em}
 .nr{display:flex;align-items:center;gap:22px}.nr .o{font-size:.82rem;color:var(--wh)}
 .ham{font-size:1.6rem;line-height:1;color:var(--wh);padding:4px 8px}
 #menu{position:fixed;inset:0;z-index:49;background:rgba(5,5,5,.94);backdrop-filter:blur(20px);display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,8vw,120px);gap:6px;opacity:0;pointer-events:none;transition:.4s}
@@ -108,7 +111,7 @@ nav b{font:500 .95rem Oswald,sans-serif;letter-spacing:.22em;color:var(--wh)}nav
 .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .pc{display:block;padding:0}.pc:hover{transform:translateY(-5px)}
 .pc .th{aspect-ratio:16/10;background:linear-gradient(145deg,#1b1b1b,#070707);display:grid;place-items:center;position:relative;overflow:hidden}
-.pc .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}.pc:hover .th img{transform:scale(1.06)}
+.pc .th img,.pc .th iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.pc .th img{object-fit:cover;transition:transform .7s}.pc:hover .th img{transform:scale(1.06)}.pc .th iframe{pointer-events:none}.pc .pc-link{position:absolute;inset:0;z-index:2;border-radius:inherit}
 .pc .th i{width:78%;height:70%;border:1px solid var(--line);border-radius:10px;background:repeating-linear-gradient(0deg,transparent 0 14px,rgba(255,255,255,.03) 14px 15px);border-top:14px solid rgba(255,255,255,.08)}
 .pc .in2{padding:16px 20px;display:flex;justify-content:space-between;gap:10px;align-items:center}.pc b{color:var(--wh);font-weight:500;font-size:.98rem;line-height:1.3}.pc span{font:500 .72rem Oswald;letter-spacing:.14em;text-transform:uppercase;color:var(--red);white-space:nowrap}
 .gt{font:500 .85rem Oswald;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:34px 0 14px}
@@ -248,12 +251,12 @@ section{padding-top:15px;padding-bottom:15px}
 </style>
 </head>
 <body>
-<div id="ld" aria-hidden="true"><b>G<i>K</i></b></div>
+<div id="ld" aria-hidden="true"><b><img class="gk-logo" src="portfolio-assets/brand/gk-logo.png" alt=""></b></div>
 <div id="sp"></div>
 <div id="dr" aria-hidden="true"><div class="bob"><svg viewBox="0 0 120 130" fill="none"><defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E10613" stop-opacity=".38"/><stop offset="1" stop-color="#E10613" stop-opacity="0"/></linearGradient></defs><path d="M52 46L10 128H110L68 46Z" fill="url(#bm)"/><path d="M42 30L20 14M78 30L100 14M42 40L20 56M78 40L100 56" stroke="#C0C0C0" stroke-width="3" stroke-linecap="round"/><ellipse class="r" cx="20" cy="12" rx="17" ry="4"/><ellipse class="r" cx="100" cy="12" rx="17" ry="4"/><ellipse class="r" cx="20" cy="58" rx="17" ry="4"/><ellipse class="r" cx="100" cy="58" rx="17" ry="4"/><rect x="38" y="26" width="44" height="20" rx="9" fill="#141414" stroke="#C0C0C0"/><circle cx="60" cy="40" r="5" fill="#050505" stroke="#C0C0C0"/><circle class="led" cx="46" cy="33" r="2.4" fill="#E10613"/><circle class="led" cx="74" cy="33" r="2.4" fill="#E10613"/></svg></div></div>
 <div id="gl"></div>
 <nav>
- <b><i>◼</i> UI UX PORTFOLIO</b>
+ <b><img class="gk-logo" src="portfolio-assets/brand/gk-logo.png" alt="GK"> UI UX PORTFOLIO</b>
  <div class="nr"><a href="#contact" class="o" data-act="resume">Resume</a><button class="ham" id="hm" aria-label="Open menu" aria-expanded="false">☰</button></div>
 </nav>
 <div id="menu"></div>
@@ -360,11 +363,12 @@ const CONFIG={
  linkedin:'https://www.linkedin.com/in/gopi-krishna-sai-rangu-4036a530b',
  social:{LinkedIn:'https://www.linkedin.com/in/gopi-krishna-sai-rangu-4036a530b'},
  projects:[
-  {cat:'Web + Mobile · Recruitment · AI',name:'JobExcello',title:'AI-Powered Hiring & Job Search Platform',desc:'Designed the end-to-end UI/UX for an AI-powered hiring and job search platform connecting job seekers and recruiters.',role:'UI/UX Designer',tools:'Figma · AI Tools',meta:'27 screens + design system',img:'portfolio-assets/jobexcello-web/home-page.jpg'},
-  {cat:'Web · Recruitment · Campus Hiring',name:'Campus Hiring',title:'Campus Video Interview & Candidate Ranking Platform',desc:'Designed recruiter workflows for campus hiring, from setting up video interviews and inviting candidates to reviewing results and ranked reports.',role:'UI/UX Designer',tools:'Figma',meta:'18 screens',img:'portfolio-assets/campus%20hiring/campus%20hiring%20homepage.jpg'},
-  {cat:'Web · Career Tech · AI',name:'Resume Mitra',title:'Resume Creator & ATS Score Checker',desc:'ATS-friendly resume creation, optimization flows, real-time resume scoring and professional resume templates — high-fidelity UI with strong information hierarchy.',role:'UI/UX Designer',tools:'Figma',meta:'12 screens + design system',img:'portfolio-assets/resume-mitra/home-page.jpg'}
+  {cat:'Web + Mobile · Recruitment · AI',name:'JobExcello',title:'AI-Powered Hiring & Job Search Platform',desc:'Designed the end-to-end UI/UX for an AI-powered hiring and job search platform connecting job seekers and recruiters.',role:'UI/UX Designer',tools:'Figma · AI Tools',meta:'27 screens + design system',img:'portfolio-assets/jobexcello-web/hire-on-ai-home-page.jpg',imgPosition:'top',url:'portfolio-assets/weblinks/jobexcello-ai-career-coach-landing-page.html'},
+  {cat:'Web · Recruitment · Campus Hiring',name:'Campus Hiring',title:'Campus Video Interview & Candidate Ranking Platform',desc:'Designed recruiter workflows for campus hiring, from setting up video interviews and inviting candidates to reviewing results and ranked reports.',role:'UI/UX Designer',tools:'Figma',meta:'18 screens',img:'portfolio-assets/campus%20hiring/campus-hiring.jpg',imgPosition:'top',url:'portfolio-assets/campus%20hiring/campus-hiring.jpg'},
+  {cat:'Web · Career Tech · AI',name:'Resume Mitra',title:'Resume Creator & ATS Score Checker',desc:'ATS-friendly resume creation, optimization flows, real-time resume scoring and professional resume templates — high-fidelity UI with strong information hierarchy.',role:'UI/UX Designer',tools:'Figma',meta:'12 screens + design system',img:'portfolio-assets/resume-mitra/home-page.jpg',url:'portfolio-assets/weblinks/resume-landing-desktop.html'}
  ],
  landing:[
+  {n:'Job Search',img:'portfolio-assets/jobexcello-web/job-search-screenshot.jpg',imgPosition:'top',url:'portfolio-assets/jobexcello-web/job-search-screenshot.jpg'},
   {n:'AR Website',img:'portfolio-assets/landing/ar-website.jpg',url:'portfolio-assets/landing/ar-website.jpg'},
   {n:'Credit Card Assessment — A',img:'portfolio-assets/landing/credit-card-assesment-1.jpg',url:'portfolio-assets/landing/credit-card-assesment-1.jpg'},
   {n:'Credit Card Assessment — B',img:'portfolio-assets/landing/credit-card-assesment-2.jpg',url:'portfolio-assets/landing/credit-card-assesment-2.jpg'},
@@ -430,12 +434,12 @@ H('#tg',TOOLS.map(g=>`<div class="tg"><h3>${g[0]}</h3><div class="tc">${g[1].map
 const svg=k=>`<svg viewBox="0 0 300 180" fill="none" stroke="#C0C0C0" stroke-width="1" aria-hidden="true"><g class="ring" stroke-dasharray="3 7"><circle cx="150" cy="90" r="${50+k*6}"/><circle cx="150" cy="90" r="${28+k*3}" stroke="#E10613"/></g><path d="M0 ${40+k*18}H300M${40+k*40} 0V180" stroke-opacity=".25"/><circle cx="150" cy="90" r="4" fill="#E10613" stroke="none"/></svg>`;
 H('#ai',[['AI-Assisted Wireframing','Faster layout exploration before high-fidelity design.'],['AI-Assisted Prototyping','Turning flows into testable, interactive prototypes.'],['AI-Assisted Content Generation','Interface copy and realistic content for every screen.'],['AI-Assisted Figma Design Automation','Claude + n8n to automate repetitive design tasks.']].map((a,i)=>`<div class="g">${svg(i)}<h3 class="d">${a[0]}</h3><p>${a[1]}</p></div>`).join(''));
 const L=(t,u,c='')=>u?`<a class="btn ${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`:`<button class="btn off ${c}" data-miss="${t}">${t}</button>`;
-H('#pj',CONFIG.projects.map((p,i,a)=>`<div class="slot"><article class="g pj"><div class="im"><img src="${p.img}" alt="${p.name} project preview" loading="lazy"></div><div class="pi"><span class="o cn">Project 0${i+1} / 0${a.length}</span><span class="o">${p.cat}</span><h3 class="d">${p.name}</h3><h4>${p.title}</h4><p>${p.desc}</p><p class="m"><b>Role:</b> ${p.role} &nbsp; <b>Tools:</b> ${p.tools}<br>${p.meta}</p></div></article></div>`).join(''));
+H('#pj',CONFIG.projects.map((p,i,a)=>`<div class="slot"><a class="g pj" href="${p.url}" target="_blank" rel="noopener" aria-label="Open ${p.name} project in a new tab"><div class="im"><img src="${p.img}" alt="${p.name} project preview" style="object-position:${p.imgPosition||'center'}" loading="lazy"></div><div class="pi"><span class="o cn">Project 0${i+1} / 0${a.length}</span><span class="o">${p.cat}</span><h3 class="d">${p.name}</h3><h4>${p.title}</h4><p>${p.desc}</p><p class="m"><b>Role:</b> ${p.role} &nbsp; <b>Tools:</b> ${p.tools}<br>${p.meta}</p><span class="btn">Open project ↗</span></div></a></div>`).join(''));
 const PR=[['Discover','Research'],['Understand','User flows'],['Define','Wireframes'],['Design','Visual design'],['Prototype','Interactive flows'],['Refine','Testing & iteration']];
 H('#pr',PR.map((s,i)=>`<div class="st" style="--i:${i}"><span class="o">0${i+1}</span><h3 class="d">${s[0]}</h3><p>${s[1]}</p></div>`).join(''));
 H('#sk',['UI Design','Visual Design','Web Design','Mobile App Design','Responsive Design','User-Centered Design','Interaction Design','Design Systems','Information Architecture','User Flows','Wireframing','Prototyping','High-Fidelity UI Design','Usability Testing','Accessibility','Design Reviews','Stakeholder Collaboration','Developer Handoff','Visual Consistency','Brand Consistency'].map(s=>`<div class="g">${s}</div>`).join(''));
-const card=p=>{const inn=`<div class="th">${p.img?`<img src="${p.img}" alt="${p.n}" loading="lazy">`:'<i></i>'}</div><div class="in2"><b>${p.n}</b><span>${p.url?'Open ↗':'Add URL'}</span></div>`;return p.url?`<a class="g pc" href="${p.url}" target="_blank" rel="noopener">${inn}</a>`:`<button class="g pc" data-miss="${p.n}" style="text-align:left;width:100%">${inn}</button>`};
-H('#pg1',CONFIG.landing.map(card).join(''));H('#pg2',CONFIG.live.map(card).join(''));
+const card=(p,live=false)=>{const thumb=live?`<iframe src="${p.url}" title="${p.n} page preview" loading="lazy" tabindex="-1" aria-hidden="true" sandbox="allow-scripts"></iframe>`:p.img?`<img src="${p.img}" alt="${p.n}" style="object-position:${p.imgPosition||'center'}" loading="lazy">`:'<i></i>';const inn=`<div class="th">${thumb}</div><div class="in2"><b>${p.n}</b><span>${p.url?'Open ↗':'Add URL'}</span></div>`;return p.url?live?`<div class="g pc"><div>${inn}</div><a class="pc-link" href="${p.url}" target="_blank" rel="noopener" aria-label="Open ${p.n} in a new tab"></a></div>`:`<a class="g pc" href="${p.url}" target="_blank" rel="noopener">${inn}</a>`:`<button class="g pc" data-miss="${p.n}" style="text-align:left;width:100%">${inn}</button>`};
+H('#pg1',CONFIG.landing.map(p=>card(p)).join(''));H('#pg2',CONFIG.live.map(p=>card(p,true)).join(''));
 let flt='All';
 const drawG=()=>{H('#fl',['All','LinkedIn','Instagram'].map(f=>`<button aria-pressed="${f==flt}" data-f="${f}">${f}</button>`).join(''));H('#ms',CONFIG.gallery.map((g,i)=>({g,i})).filter(o=>flt=='All'||o.g.c==flt).map((o,k)=>`<button style="--i:${k}" data-i="${o.i}" aria-label="Preview ${o.g.alt}">${o.g.img?`<img src="${o.g.img}" alt="${o.g.alt}" loading="lazy">`:`<div class="ph2" style="aspect-ratio:1/${o.g.r}">${o.g.c}<br>Replace image</div>`}</button>`).join(''))};drawG();
 const lk=CONFIG.linkedin;H('#lk',lk?`<a class="btn" href="${lk}" target="_blank" rel="noopener">LinkedIn</a>`:`<button class="btn off" data-miss="LinkedIn">LinkedIn</button>`);
